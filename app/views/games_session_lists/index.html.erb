@@ -1,8 +1,12 @@
 <div class="container list_session">
+  <h1 class="dash-title">My sessions</h1>
+  <% if @games_session_lists.empty? %>
+    <p>You haven't joined any session yet. <%= link_to "Find one", game_sessions_path %>.</p>
+  <% end %>
   <% @games_session_lists.each do |list| %>
-    <% session = list.game_session_id %>
-    <%= link_to games_session_path(session) do %>
-      <i class="fas fa-comments"></i> <%= session.game.name + ' ' + session.date.to_s %>
+    <% session = list.game_session %>
+    <%= link_to game_session_path(session) do %>
+      <i class="fas fa-comments"></i> <%= "#{session.game.name} · #{session.date.strftime('%m/%d/%Y')}" %>
     <% end %>
   <% end %>
 </div>

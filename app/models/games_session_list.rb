@@ -1,6 +1,7 @@
+# A player's place in a game session (the join table between users and sessions).
 class GamesSessionList < ApplicationRecord
   belongs_to :user
-  belongs_to :games_session
+  belongs_to :game_session
 
-  validates :name, :type, presence: true
+  validates :user_id, uniqueness: { scope: :game_session_id, message: "already joined this session" }
 end
