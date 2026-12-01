@@ -86,6 +86,10 @@ Players4Players is a platform designed for gamers with limited free time who sti
 
 This project was developed as the final project for the Le Wagon Bootcamp Full Stack Web Developer program. It was created using the Le Wagon Rails template with Devise for authentication.
 
+### My role
+
+It started as a team project, but one teammate left early, so I built most of the app myself: the data model, the game library and lists, game sessions, profiles and ratings. A teammate wrote the first version of the real-time chat, and I debugged and fixed it so it worked end to end. I presented the project alone on Demo Day. Later I came back to it to clean up and refresh the code.
+
 ## Future Enhancements
 
 - Game session matchmaking based on player skills
@@ -96,7 +100,7 @@ This project was developed as the final project for the Le Wagon Bootcamp Full S
 
 ## Contributors
 
-- [Your Name](https://github.com/yourusername) - Full Stack Developer
+- [Gabriella Garcia](https://github.com/gabsgarcia) - Full Stack Developer · [portfolio](https://portfolio-gabigarcia.vercel.app)
 
 ## Acknowledgements
 
