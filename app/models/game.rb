@@ -11,8 +11,8 @@ class Game < ApplicationRecord
   validates :name, uniqueness: true
 
   include PgSearch::Model
-  pg_search_scope :search_by_title,
-                  against: :title,
+  pg_search_scope :search_by_name,
+                  against: :name,
                   using: { tsearch: { prefix: true } }
 
   def average_rating
