@@ -1,5 +1,6 @@
 Rails.application.routes.draw do
   devise_for :users
+  resource :guest_session, only: :create
   root to: 'pages#home'
 
   resources :profiles, only: %i[new create]

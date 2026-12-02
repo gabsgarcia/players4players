@@ -122,3 +122,8 @@
     grid-template-columns: 1fr 1fr 1fr;
   }
 }
+
+// Small card titles read better in the body font than in pixel type
+.card-product h2 {
+  font-family: $body-font;
+}

@@ -20,6 +20,10 @@
       </div>
       <%= render "devise/shared/links" %>
       <% end %>
+      <div class="guest-login">
+        <p>Just looking around?</p>
+        <%= button_to "Explore as guest", guest_session_path, class: "btn btn-outline-flat" %>
+      </div>
     </div>
   </div>
 </div>

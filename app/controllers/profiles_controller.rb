@@ -10,6 +10,9 @@ class ProfilesController < ApplicationController
   def create
     @profile = current_user
     authorize @profile
+    # The shared guest account keeps its name so every visitor sees the same demo
+    return redirect_to(dashboards_path, alert: "Guest profiles can't be changed.") if @profile.guest?
+
     if @profile.update(user_params)
       redirect_to root_path
     else

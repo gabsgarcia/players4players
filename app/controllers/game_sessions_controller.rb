@@ -12,7 +12,7 @@ class GameSessionsController < ApplicationController
   end
 
   def index
-    @game_sessions = policy_scope(GameSession).includes(:game, :user).order(:date, :time)
+    @game_sessions = policy_scope(GameSession).upcoming.includes(:game, :user)
   end
 
 

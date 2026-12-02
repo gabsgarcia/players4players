@@ -8,6 +8,15 @@ $font-family-sans-serif:  $body-font;
 $headings-font-family:    $headers-font;
 $body-bg:                 $light-gray;
 $font-size-base: 1rem;
+// VT323 is drawn small, so headings get a bigger scale and a single weight
+$headings-font-weight: 400;
+$headings-line-height: 1.1;
+$h1-font-size: 3rem;
+$h2-font-size: 2.4rem;
+$h3-font-size: 2rem;
+$h4-font-size: 1.6rem;
+$h5-font-size: 1.4rem;
+$h6-font-size: 1.2rem;
 
 // Colors
 $body-color: $light-gray;

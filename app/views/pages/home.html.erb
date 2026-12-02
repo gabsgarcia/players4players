@@ -6,7 +6,10 @@
           <div class="neon">PLAYERS</div>
           <br>
         <h4 class="sub-title">We help you find players around the world to join you in virtual adventures and many hours of fun!!!</h4>
-        <%= link_to 'Press to Join', new_user_registration_path, class: 'btn btn-ghost' %>
+        <div class="hero-actions">
+          <%= link_to 'Press to Join', new_user_registration_path, class: 'btn btn-ghost' %>
+          <%= button_to 'Explore as guest', guest_session_path, class: 'btn btn-ghost btn-guest', form_class: 'd-inline' %>
+        </div>
       </div>
   </div>
 </section>

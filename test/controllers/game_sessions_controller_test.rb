@@ -58,4 +58,16 @@ class GameSessionsControllerTest < ActionDispatch::IntegrationTest
       patch game_session_path(game_session), params: { game_session: { description: "Hijacked" } }
     end
   end
+
+  test "the sessions list only shows upcoming sessions" do
+    upcoming = create_game_session(owner: @owner)
+    past = create_game_session(owner: @owner)
+    past.update_columns(date: Date.yesterday)
+    sign_in @player
+
+    get game_sessions_path
+
+    assert_select "a[href=?]", game_session_path(upcoming)
+    assert_select "a[href=?]", game_session_path(past), count: 0
+  end
 end
