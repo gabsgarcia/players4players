@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+# Runs on every deploy/boot: migrate, seed an empty database once, then start Puma.
+set -e
+mkdir -p tmp/pids
+
+bundle exec rails db:prepare
+
+if [ "$(bundle exec rails runner 'print Game.count')" = "0" ]; then
+  echo "Empty database: running seeds"
+  bundle exec rails db:seed
+fi
+
+exec bundle exec puma -C config/puma.rb

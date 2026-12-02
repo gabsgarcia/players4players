@@ -204,7 +204,7 @@ User.all.each do |user|
       players.each { |player| GamesSessionList.create!(user: player, game_session: game_session) }
 
       # Messages are written "today", so they talk about the session date ahead
-      day = date == Date.tomorrow ? "tomorrow" : "on #{date.strftime('%A, %b %-d')}"
+      day = date == Date.tomorrow ? "tomorrow" : date.strftime('%A, %b %-d')
       chat_lines = [
         "Hey everyone! Who's in for #{day}?",
         "Count me in for #{day}. I can only play for about an hour though.",

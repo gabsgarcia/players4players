@@ -4,7 +4,6 @@ development:
 test:
   adapter: test
 
+# One server on the free plan, so in-process broadcasting is enough (no Redis to pay for)
 production:
-  adapter: redis
-  url: <%= ENV.fetch("REDISCLOUD_URL") { "redis://localhost:6379/1" } %>
-  channel_prefix: players4players_production
+  adapter: async
