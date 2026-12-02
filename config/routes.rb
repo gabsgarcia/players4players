@@ -1,14 +1,15 @@
 Rails.application.routes.draw do
-  # get 'games_session_lists/index'
-  # get 'games_session_lists/available'
   devise_for :users
+  resource :guest_session, only: :create
   root to: 'pages#home'
 
   resources :profiles, only: %i[new create]
   resources :dashboards, only: %i[index]
-  resources :game_sessions, only: %i[show index new create edit destroy]
-  resources :games_session_lists, only: %i[index new create available destroy]
-  patch "games_session_lists/:id/available", to: "games_session_lists#available", as: :available
+  resources :game_sessions, only: %i[show index new create edit update destroy] do
+    # Join (POST) or leave (DELETE) a session as the signed-in player
+    resource :membership, controller: :games_session_lists, only: %i[create destroy]
+  end
+  resources :games_session_lists, only: :index
 
   resources :chatrooms, only: %i[new create show index] do
     resources :messages, only: :create

@@ -5,3 +5,40 @@
 .typed-js {
   color: #0d3863;
 }
+
+/* Game the session is about, linking to its page */
+.session-game {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+  color: white;
+  text-decoration: none;
+  img {
+    width: 96px;
+    height: 54px;
+    object-fit: cover;
+    border-radius: 6px;
+  }
+  span { display: flex; flex-direction: column; }
+  strong { font-size: 18px; }
+  &:hover strong { text-decoration: underline; }
+}
+
+.session-host,
+.member-list li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.member-list {
+  list-style: none;
+  padding: 0;
+  li { margin-bottom: 8px; }
+}
+
+a.card-product {
+  text-decoration: none;
+  &:hover { box-shadow: 0 0 20px rgba(255, 255, 255, 0.35); }
+}

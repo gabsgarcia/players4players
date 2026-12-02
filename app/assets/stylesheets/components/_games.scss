@@ -65,3 +65,139 @@
 .show-game .card-body {
   padding: 20px;
 }
+
+/* Game page details */
+.game-cover {
+  width: 100%;
+  max-width: 400px;
+  height: auto;
+  border-radius: 12px;
+}
+
+.game-rating-summary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: #595959;
+  margin-bottom: 16px;
+}
+
+.game-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.btn-outline-flat {
+  color: #010e1b;
+  padding: 6px 22px;
+  border: 2px solid #010e1b;
+  border-radius: 4px;
+  background: transparent;
+  &:hover { background: #010e1b; color: white; }
+}
+
+.game-summary {
+  color: #595959;
+  text-align: left;
+}
+
+.game-details {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 12px 24px;
+  text-align: left;
+  margin: 0;
+  dt { font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; color: #8a8a8a; }
+  dd { margin: 0; color: #010e1b; font-weight: 700; }
+}
+
+.section-title {
+  text-align: left;
+  margin-bottom: 16px;
+}
+
+.game-session-mini-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 24px;
+  text-align: left;
+  li + li { border-top: 1px solid #eee; }
+  a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0;
+    color: #010e1b;
+    text-decoration: none;
+  }
+  small { display: block; color: #8a8a8a; }
+}
+
+.review-card {
+  text-align: left;
+  padding: 16px 0;
+  border-top: 1px solid #eee;
+  p { margin: 8px 0 0; }
+}
+
+.review-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  .review-stars { margin-left: auto; }
+}
+
+/* Star picker: inputs are listed 5 → 1 and shown right-to-left,
+   so "a checked star and every star before it" is a plain sibling selector. */
+.star-rating-field {
+  text-align: left;
+  border: 0;
+  padding: 0;
+}
+
+.star-rating {
+  display: inline-flex;
+  flex-direction: row-reverse;
+  justify-content: flex-end;
+  gap: 4px;
+
+  input {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+  }
+
+  label {
+    font-size: 32px;
+    color: #d6d6d6;
+    cursor: pointer;
+    margin: 0;
+    padding: 4px;
+    transition: color 0.15s ease, transform 0.15s ease;
+  }
+
+  input:checked ~ label,
+  label:hover,
+  label:hover ~ label {
+    color: #ffc107;
+  }
+
+  label:hover { transform: scale(1.15); }
+
+  input:focus-visible + label {
+    outline: 2px solid #167ffb;
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .star-rating label { transition: none; }
+  .star-rating label:hover { transform: none; }
+}

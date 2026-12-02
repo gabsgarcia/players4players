@@ -1,24 +1,25 @@
 class GameSessionsController < ApplicationController
-  before_action :set_game_session, only: %i[show edit destroy]
+  before_action :set_game_session, only: %i[show edit update destroy]
 
-  def edit
-
-  end
+  def edit; end
 
   def update
-
+    if @game_session.update(game_session_params)
+      redirect_to game_session_path(@game_session), notice: "Session updated."
+    else
+      render :edit
+    end
   end
 
   def index
-    @game_sessions = policy_scope(GameSession)
+    @game_sessions = policy_scope(GameSession).upcoming.includes(:game, :user)
   end
 
 
   def show
     set_chatroom
     @message = Message.new
-    @games_session_list = GamesSessionList.new
-    @members = GamesSessionList.where(game_session_id: @game_session)
+    @members = @game_session.members
   end
 
   def new
@@ -31,9 +32,9 @@ class GameSessionsController < ApplicationController
     @game_session.user = current_user
     authorize @game_session
     if @game_session.save
-      # criar nova chatroom passando id game session
-      @chatroom = Chatroom.new(game_session_id: @game_session.id, name: @game_session.game.name + ' ' + @game_session.id.to_s)
-      @chatroom.save
+      # Every session gets its own chatroom, and its creator is its first member
+      @chatroom = Chatroom.create(game_session: @game_session, name: "#{@game_session.game.name} #{@game_session.id}")
+      @game_session.games_session_lists.create(user: current_user)
       redirect_to game_session_path(@game_session)
     else
       render "new"

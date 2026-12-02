@@ -49,7 +49,7 @@ class GamesListsController < ApplicationController
   private
 
   def games_list_params
-    params.require(:games_list).permit(:name, :category, :photo, :user_id,
+    params.require(:games_list).permit(:name, :category, :photo,
                                         game_ids: [],)
   end
 

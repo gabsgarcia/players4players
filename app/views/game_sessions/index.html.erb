@@ -5,20 +5,11 @@
   </div>
   <div class="container d-flex justify-content-center">
     <div class="row">
+      <% if @game_sessions.empty? %>
+        <p class="text-white">No sessions coming up. Pick a game in the library and start one!</p>
+      <% end %>
       <% @game_sessions.each do |session| %>
-        <div class="col">
-          <div class="card-product mt-2 mb-2">
-            <img src="https://res.cloudinary.com/dpdixfotm/image/upload/v1643037537/chat_2_r2zsea.png"/>
-            <div class="card-product-infos">
-              <h2>
-                <%= link_to game_session_path(session) do %>
-                  <%= session.game.name + ' ' + session.date.to_s %>
-                <% end %>
-              </h2>
-              <p><%= session.date.to_s %></p>
-            </div>
-          </div>
-        </div>
+        <%= render 'game_sessions/card', session: session %>
       <% end %>
     </div>
   </div>

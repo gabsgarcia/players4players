@@ -1,51 +1,40 @@
+# Lets a player join and leave game sessions, and list the sessions they joined.
 class GamesSessionListsController < ApplicationController
-  skip_before_action :authenticate_user!, only: %i[index new available create destroy]
-  before_action :set_game_session, only: %i[available create]
-  # def index
-  #   @games_session_lists = GamesSessionList.where(user: current_user).order(name: :asc)
-  # end
+  before_action :set_game_session, only: %i[create destroy]
 
-  # def new
-  #   @games_session_list = GamesSessionList.new
-  # end
+  def index
+    @games_session_lists = policy_scope(GamesSessionList)
+                           .joins(:game_session)
+                           .merge(GameSession.upcoming)
+                           .includes(game_session: %i[game user])
+  end
 
-  # def available
-  #   @games_session_list.subscribe = true
-  #   redirect_to games_session_path(@games_session_list.games_session)
-  # end
+  def create
+    @games_session_list = GamesSessionList.new(game_session: @game_session, user: current_user)
+    authorize @games_session_list
 
-  # def create
-  #   @games_session_list = GamesSessionList.create(game_session: @game_session, user: current_user)
-  #   if @games_session_list.save
-  #     render "avaible"
-  #   else
-  #     render "new"
-  #   end
-  # end
+    if @games_session_list.save
+      redirect_to game_session_path(@game_session), notice: "You joined this session. Have fun!"
+    else
+      redirect_to game_session_path(@game_session), alert: @games_session_list.errors.full_messages.to_sentence
+    end
+  end
 
-  # def destroy
-  #   set_games_session_list
-  #   if @games_session_list.destroy
-  #     redirect_to game_session_path(@game_session)
-  #   else
-  #     render "destroy"
-  #   end
-  # end
+  def destroy
+    @games_session_list = @game_session.games_session_lists.find_by(user: current_user)
+    if @games_session_list.nil?
+      skip_authorization
+      return redirect_to game_session_path(@game_session), alert: "You are not in this session."
+    end
 
-  # private
+    authorize @games_session_list
+    @games_session_list.destroy
+    redirect_to game_session_path(@game_session), notice: "You left this session."
+  end
 
-  # def set_games_session_list
-  #   @games_session_list = GamesSessionList.find(params[:id])
-  #   authorize @games_session_list
-  # end
+  private
 
-  # def find_games_session_list_by_game_session
-  #   @games_session_list = GamesSessionList.find(game_session: @game_session, user: current_user)
-  # end
-
-  # def set_game_session
-  #   @game_session = GameSession.find(params:[:game_session_id])
-  #   authorize @game_session
-  # end
-
+  def set_game_session
+    @game_session = GameSession.find(params[:game_session_id])
+  end
 end

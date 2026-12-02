@@ -10,10 +10,6 @@ puts "Destroying Messages..."
 Message.destroy_all if defined?(Message)
 puts "Destroying Chatrooms..."
 Chatroom.destroy_all if defined?(Chatroom)
-puts "Destroying Invitations..."
-Invitation.destroy_all if defined?(Invitation)
-puts "Destroying Friendships..."
-Friendship.destroy_all if defined?(Friendship)
 puts "Destroying GamesSessionList..."
 GamesSessionList.destroy_all if defined?(GamesSessionList)
 puts "Destroying GameSessions..."
@@ -31,51 +27,43 @@ User.destroy_all if defined?(User)
 puts "Database cleaned"
 
 case Rails.env
-    when 'development', 'production'
-      puts 'Creating users...'
+when 'development', 'production'
+  puts 'Creating users...'
 
-      admin = User.new(
-                    first_name: "Admin",
-                    last_name: "Admin",
-                    age: 58,
-                    nickname: "Admin",
-                    email: "test@test.com",
-                    password: "password",
-                    # photo: image_tag "profile.png"
-                    )
-      admin.save!
-      puts "✅ Created admin user"
+  # Known login for local development only, never in production
+  if Rails.env.development?
+    User.create!(first_name: "Admin", last_name: "Admin", age: 58, nickname: "Admin",
+                 email: "test@test.com", password: "password")
+    puts "✅ Created admin user (test@test.com / password)"
+  end
 
-      9.times do |i|
-        first_name = Faker::Name.first_name
-        last_name = Faker::Name.last_name
+  guest = User.guest
+  puts "✅ Created guest user for the 'Explore as guest' button"
 
-        # Use a different image service that's more reliable
-        begin
-          file = URI.open("https://randomuser.me/api/portraits/#{['men', 'women'].sample}/#{i+1}.jpg")
-        rescue OpenURI::HTTPError => e
-          puts "⚠️ Failed to get avatar image, using placeholder"
-          file = URI.open("https://via.placeholder.com/300")
-        end
+  9.times do |i|
+    first_name = Faker::Name.first_name
+    last_name = Faker::Name.last_name
 
-        user = User.new(
-                    first_name: first_name,
-                    last_name: last_name,
-                    age: rand(16..55),
-                    nickname: Faker::Internet.slug(words: first_name.downcase + ' ' + last_name.downcase),
-                    email: Faker::Internet.email(name: first_name.downcase + ' ' +  last_name.downcase, separators: '_'),
-                    password: "123456",
-                    )
+    user = User.create!(
+      first_name: first_name,
+      last_name: last_name,
+      age: rand(16..55),
+      nickname: Faker::Internet.slug(words: "#{first_name.downcase} #{last_name.downcase}"),
+      email: Faker::Internet.email(name: "#{first_name.downcase} #{last_name.downcase}", separators: '_'),
+      password: SecureRandom.hex(12)
+    )
 
-        user.photo.attach(io: file, filename: 'avatar.jpg', content_type: 'image/jpeg')
-        if user.save!
-          puts "✅ Created user #{i+1}: #{user.nickname}"
-        end
-      end
-    when 'test'
-      # test-specific seeds ...
-      # (Consider having your tests set up the data they need
-      # themselves instead of seeding it here!)
+    # Avatars are optional: without a photo the app shows the default pixel avatar
+    begin
+      file = URI.open("https://randomuser.me/api/portraits/#{%w[men women].sample}/#{i + 1}.jpg")
+      user.photo.attach(io: file, filename: 'avatar.jpg', content_type: 'image/jpeg')
+    rescue StandardError => e
+      puts "⚠️ Skipped avatar for #{user.nickname}: #{e.message}"
+    end
+    puts "✅ Created user #{i + 1}: #{user.nickname}"
+  end
+when 'test'
+  # Tests build the data they need themselves
 end
 
 puts "Creating platforms..."
@@ -186,8 +174,9 @@ User.all.each do |user|
   # Each user creates 1-3 game sessions
   rand(1..3).times do
     game = Game.all.sample
-    date = Faker::Date.between(from: Date.today, to: 1.month.from_now)
-    time = DateTime.now + rand(9..17).hours
+    date = Faker::Date.between(from: Date.tomorrow, to: 1.month.from_now)
+    # Evening slots: the app is for people who play after work or school
+    time = format("%<hour>02d:%<minute>02d", hour: rand(18..22), minute: [0, 30].sample)
 
     game_session = GameSession.new(
       user: user,
@@ -210,7 +199,26 @@ User.all.each do |user|
         name: "#{game.name} #{game_session.id}"
       )
 
-      puts "✅ Created game session for #{game.name} hosted by #{user.nickname}"
+      # The host and a few other players join, and the chat gets a short conversation
+      players = [user] + (User.where.not(id: user.id).to_a.sample(rand(1..3)))
+      players.each { |player| GamesSessionList.create!(user: player, game_session: game_session) }
+
+      # Messages are written "today", so they talk about the session date ahead
+      day = date == Date.tomorrow ? "tomorrow" : "on #{date.strftime('%A, %b %-d')}"
+      chat_lines = [
+        "Hey everyone! Who's in for #{day}?",
+        "Count me in for #{day}. I can only play for about an hour though.",
+        "No problem, a short session works for me too.",
+        "Anyone up for voice chat on Discord?",
+        "Sure! I'll send the link before we start.",
+        "First time playing this one, go easy on me 😅",
+        "Don't worry, we'll show you the ropes!"
+      ]
+      players.cycle.first(rand(3..5)).each_with_index do |player, index|
+        Message.create!(chatroom: chatroom, user: player, content: chat_lines[index])
+      end
+
+      puts "✅ Created game session for #{game.name} hosted by #{user.nickname} with #{players.size} players"
     else
       puts "❌ Failed to create game session: #{game_session.errors.full_messages.join(', ')}"
     end

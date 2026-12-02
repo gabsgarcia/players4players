@@ -19,3 +19,11 @@
   }
 
 }
+
+.message-container {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  .avatar { flex-shrink: 0; }
+  p { margin-bottom: 8px; }
+}
