@@ -31,7 +31,8 @@
 #messages {
   padding: 0 1rem;
   padding-top: 1rem;
-  overflow: scroll;
+  overflow-y: auto;
+  overflow-x: hidden;
   max-height: calc(100vh - 70px - 65px - 71px);
 }
 

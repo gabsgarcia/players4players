@@ -24,4 +24,16 @@ class GamesControllerTest < ActionDispatch::IntegrationTest
     assert_select ".star-rating input[type=radio][name=?]", "rating[score]", count: 5
     assert_select ".star-rating label", count: 5
   end
+
+  test "the back button returns to the page the player came from" do
+    get game_path(@game), headers: { "HTTP_REFERER" => "http://www.example.com/games_lists/1" }
+
+    assert_select "a.back-link[href=?]", "http://www.example.com/games_lists/1"
+  end
+
+  test "the back button falls back to the library when opened directly" do
+    get game_path(@game)
+
+    assert_select "a.back-link[href=?]", games_path
+  end
 end

@@ -1,6 +1,7 @@
 <div class="container">
   <div class="row justify-content-center">
     <div class="col-lg-8">
+      <div class="page-back"><%= back_link(games_path, "Back to the library") %></div>
       <!-- Game Info Section -->
       <div class="show-game">
         <%= image_tag @game.thumbnail, alt: @game.name, class: "game-cover" if @game.thumbnail.present? %>

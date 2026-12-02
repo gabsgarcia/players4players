@@ -28,3 +28,34 @@
   opacity: 0.7;
   color: gray;
 }
+
+// Bootstrap's .btn:hover switches text to the (dark) body color,
+// which made "Play for free" disappear on its dark background.
+.btn-flat:hover,
+.btn-flat:focus {
+  color: white;
+  background: #0d3863;
+}
+
+.btn-cancel:hover,
+.btn-cancel:focus {
+  color: white;
+  background: #4f575e;
+}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 4px;
+  background: rgba(1, 14, 27, 0.85);
+  color: white;
+  font-weight: 700;
+  text-decoration: none;
+  &:hover, &:focus { color: white; background: #010e1b; text-decoration: none; }
+}
+
+.page-back {
+  margin-top: 20px;
+}

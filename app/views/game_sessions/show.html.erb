@@ -1,5 +1,6 @@
 <div class="container flex-box mt-2">
   <div class="info">
+    <div class="page-back"><%= back_link(game_sessions_path, "Back to sessions") %></div>
     <%= link_to game_path(@game_session.game), class: "session-game" do %>
       <%= image_tag @game_session.game.thumbnail, alt: "" if @game_session.game.thumbnail.present? %>
       <span>

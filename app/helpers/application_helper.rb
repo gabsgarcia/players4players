@@ -9,6 +9,20 @@ module ApplicationHelper
     end
   end
 
+  # "Back" link to the page the player came from (e.g. their game list),
+  # or to a sensible fallback when they arrived directly or from this same page.
+  def back_link(fallback_path, fallback_label)
+    referer = request.referer.to_s
+    from = URI.parse(referer) rescue nil
+    same_site = from&.host == request.host && from&.path != request.path
+    path = same_site ? referer : fallback_path
+    label = same_site ? "Back" : fallback_label
+
+    link_to path, class: "back-link" do
+      tag.i(class: "fas fa-arrow-left", "aria-hidden": true) + " #{label}"
+    end
+  end
+
   # FreeToGame sends release dates as "YYYY-MM-DD" strings.
   def release_date_for(game)
     Date.parse(game.release_date).strftime("%b %d, %Y")

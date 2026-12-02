@@ -4,8 +4,9 @@ class GamesSessionListsController < ApplicationController
 
   def index
     @games_session_lists = policy_scope(GamesSessionList)
-                           .includes(game_session: :game)
-                           .order(created_at: :desc)
+                           .joins(:game_session)
+                           .merge(GameSession.upcoming)
+                           .includes(game_session: %i[game user])
   end
 
   def create

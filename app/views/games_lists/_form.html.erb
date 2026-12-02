@@ -22,7 +22,7 @@
           <div>
             <%= f.association :games,
                             label: "Select Games",
-                            collection: f.object.category.present? ? Game.where(category: f.object.category) : Game.all,
+                            collection: f.object.category.present? ? Game.where(category: f.object.category).or(Game.where(id: f.object.game_ids)) : Game.all,
                             input_html: {
                               class: 'select2',
                               data: { game_filter_target: "games" },
@@ -33,16 +33,10 @@
 
         <%= f.submit class: 'btn btn-flat' %>
       <% end %>
-      <%= link_to games_lists_path do %>
-        <i class="fa fa-history"></i> Back to Lists
+      <%= link_to (f.object.persisted? ? games_list_path(f.object) : games_lists_path), class: "back-link" do %>
+        <i class="fas fa-arrow-left" aria-hidden="true"></i> <%= f.object.persisted? ? "Back to #{f.object.name}" : "Back to my lists" %>
       <% end %>
     </div>
   </div>
 </div>
 
-<!-- Add debugging console to help troubleshoot -->
-<script>
-  document.addEventListener('DOMContentLoaded', function() {
-    console.log("Form loaded, select2 elements:", $('.select2').length);
-  });
-</script>

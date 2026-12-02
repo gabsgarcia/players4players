@@ -174,8 +174,9 @@ User.all.each do |user|
   # Each user creates 1-3 game sessions
   rand(1..3).times do
     game = Game.all.sample
-    date = Faker::Date.between(from: Date.today, to: 1.month.from_now)
-    time = DateTime.now + rand(9..17).hours
+    date = Faker::Date.between(from: Date.tomorrow, to: 1.month.from_now)
+    # Evening slots: the app is for people who play after work or school
+    time = format("%<hour>02d:%<minute>02d", hour: rand(18..22), minute: [0, 30].sample)
 
     game_session = GameSession.new(
       user: user,
@@ -202,10 +203,12 @@ User.all.each do |user|
       players = [user] + (User.where.not(id: user.id).to_a.sample(rand(1..3)))
       players.each { |player| GamesSessionList.create!(user: player, game_session: game_session) }
 
+      # Messages are written "today", so they talk about the session date ahead
+      day = date == Date.tomorrow ? "tomorrow" : "on #{date.strftime('%A, %b %-d')}"
       chat_lines = [
-        "Hey everyone! Ready for tonight?",
-        "Count me in. I can only play for about an hour though.",
-        "No problem, short session works for me too.",
+        "Hey everyone! Who's in for #{day}?",
+        "Count me in for #{day}. I can only play for about an hour though.",
+        "No problem, a short session works for me too.",
         "Anyone up for voice chat on Discord?",
         "Sure! I'll send the link before we start.",
         "First time playing this one, go easy on me 😅",

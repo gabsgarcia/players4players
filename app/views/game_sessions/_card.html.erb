@@ -1,0 +1,15 @@
+<%# Session card used on the sessions list and on "My sessions" %>
+<div class="col">
+  <%= link_to game_session_path(session), class: "card-product mt-2 mb-2" do %>
+    <% if session.game.thumbnail.present? %>
+      <%= image_tag session.game.thumbnail, alt: "" %>
+    <% else %>
+      <%= image_tag "logo.png", alt: "" %>
+    <% end %>
+    <div class="card-product-infos">
+      <h2><%= session.game.name %></h2>
+      <p><%= session.date.strftime("%b %d, %Y") %> · <%= session.time.strftime("%l:%M %p") %></p>
+      <p>by <%= session.user.nickname %></p>
+    </div>
+  <% end %>
+</div>
