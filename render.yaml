@@ -1,0 +1,17 @@
+# Render Blueprint: one free web service built from the Dockerfile.
+# The database lives on Neon (free Postgres that doesn't expire) and images on Cloudinary.
+services:
+  - type: web
+    name: players4players
+    runtime: docker
+    plan: free
+    healthCheckPath: /
+    envVars:
+      - key: DATABASE_URL # Neon connection string (with ?sslmode=require)
+        sync: false
+      - key: CLOUDINARY_URL # cloudinary://API_KEY:API_SECRET@CLOUD_NAME
+        sync: false
+      - key: APP_HOST # e.g. players4players.onrender.com
+        sync: false
+      - key: SECRET_KEY_BASE
+        generateValue: true

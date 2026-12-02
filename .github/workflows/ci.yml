@@ -48,3 +48,11 @@ jobs:
 
       - name: Run tests
         run: bin/rails test
+
+  docker:
+    # Makes sure the production image (used by Render) still builds
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build production image
+        run: docker build -t players4players .
