@@ -3,128 +3,116 @@
     <div class="col-lg-8">
       <!-- Game Info Section -->
       <div class="show-game">
-        <%= image_tag @game.thumbnail, width: 400, height: 300, crop: :fill %>
+        <%= image_tag @game.thumbnail, alt: @game.name, class: "game-cover" if @game.thumbnail.present? %>
         <h3 class="dash-title"><%= @game.name %></h3>
 
-        <div class="game-info-container">
-          <div class="game-info-item">
-            <strong>Summary: </strong>
-            <div class="game-info mt-1 mb-1"><%= @game.summary %></div>
-          </div>
-
-          <div class="game-info-item">
-            <strong>Category: </strong>
-            <div class="game-info mt-1 mb-1"><%= @game.category %></div>
-          </div>
-
-          <% if @game.developer.present? %>
-            <div class="game-info-item">
-              <strong>Developer: </strong>
-              <div class="game-info mt-1 mb-1"><%= @game.developer %></div>
-            </div>
-          <% end %>
-
-          <% if @game.publisher.present? %>
-            <div class="game-info-item">
-              <strong>Publisher: </strong>
-              <div class="game-info mt-1 mb-1"><%= @game.publisher %></div>
-            </div>
-          <% end %>
-
-          <% if @game.release_date.present? %>
-            <div class="game-info-item">
-              <strong>Release Date: </strong>
-              <div class="game-info mt-1 mb-1"><%= @game.release_date %></div>
-            </div>
+        <div class="game-rating-summary">
+          <% if @game.rating_count.positive? %>
+            <%= stars_for(@game.average_rating) %>
+            <span><%= @game.average_rating %> · <%= pluralize(@game.rating_count, 'review') %></span>
+          <% else %>
+            <span>No reviews yet</span>
           <% end %>
         </div>
 
+        <div class="game-links">
+          <% if @game.game_url.present? %>
+            <%= link_to @game.game_url, class: "btn btn-flat", target: "_blank", rel: "noopener" do %>
+              <i class="fas fa-gamepad" aria-hidden="true"></i> Play for free
+            <% end %>
+          <% end %>
+          <% if @game.freetogame_profile_url.present? %>
+            <%= link_to @game.freetogame_profile_url, class: "btn btn-outline-flat", target: "_blank", rel: "noopener" do %>
+              <i class="fas fa-external-link-alt" aria-hidden="true"></i> See on FreeToGame
+            <% end %>
+          <% end %>
+        </div>
+
+        <p class="game-summary"><%= @game.summary %></p>
+
+        <dl class="game-details">
+          <div>
+            <dt>Genre</dt>
+            <dd><%= @game.category %></dd>
+          </div>
+          <div>
+            <dt>Platform</dt>
+            <dd><%= @game.platform.name %></dd>
+          </div>
+          <% if @game.developer.present? %>
+            <div>
+              <dt>Developer</dt>
+              <dd><%= @game.developer %></dd>
+            </div>
+          <% end %>
+          <% if @game.publisher.present? %>
+            <div>
+              <dt>Publisher</dt>
+              <dd><%= @game.publisher %></dd>
+            </div>
+          <% end %>
+          <% if @game.release_date.present? %>
+            <div>
+              <dt>Released</dt>
+              <dd><%= release_date_for(@game) %></dd>
+            </div>
+          <% end %>
+        </dl>
+      </div>
+
+      <!-- Sessions for this game -->
+      <div class="show-game mt-4">
+        <h5 class="section-title">Upcoming sessions</h5>
+        <% if @upcoming_sessions.any? %>
+          <ul class="game-session-mini-list">
+            <% @upcoming_sessions.each do |session| %>
+              <li>
+                <%= link_to game_session_path(session) do %>
+                  <%= avatar_for(session.user) %>
+                  <span>
+                    <strong><%= session.date.strftime("%b %d") %> · <%= session.time.strftime("%l:%M %p") %></strong>
+                    <small>by <%= session.user.nickname %></small>
+                  </span>
+                <% end %>
+              </li>
+            <% end %>
+          </ul>
+        <% else %>
+          <p class="text-muted">No sessions planned for this game yet. Start the first one!</p>
+        <% end %>
+
         <div class="form-game">
+          <h6>Create a session</h6>
           <%= render 'game_sessions/form', gamesession: @game_session %>
         </div>
       </div>
 
-      <!-- Rating Section - Same width as the game info section -->
-      <div class="show-game mt-4 p-0 overflow-hidden">
-        <div class="card w-100 m-0">
-          <div class="card-header">
-            <h5>User Reviews (<%= @game.ratings.count %>)</h5>
-            <% if @game.ratings.count > 0 %>
-              <div class="d-flex align-items-center">
-                <strong class="mr-2">Average Rating:</strong>
-                <span class="mr-2"><%= @game.average_rating %> / 5</span>
-                <div class="rating-stars">
-                  <% @game.average_rating.floor.times do %>
-                    <i class="fas fa-star text-warning"></i>
-                  <% end %>
-                  <% (5 - @game.average_rating.floor).times do %>
-                    <i class="far fa-star text-warning"></i>
-                  <% end %>
-                </div>
-              </div>
-            <% else %>
-              <p>No ratings yet. Be the first to rate this game!</p>
-            <% end %>
-          </div>
+      <!-- Reviews -->
+      <div class="show-game mt-4">
+        <h5 class="section-title">Reviews</h5>
 
-          <div class="card-body">
-            <% if current_user.present? && !Rating.exists?(user: current_user, game: @game) %>
-              <div class="alert alert-info mb-4">
-                <p class="mb-2">You haven't rated this game yet!</p>
-                <button class="btn btn-primary" data-toggle="collapse" data-target="#rating-form-section">
-                  Add Your Rating
-                </button>
-              </div>
+        <% if current_user.present? && !@game.rated_by?(current_user) %>
+          <%= render 'rating_form', game: @game %>
+        <% end %>
 
-              <div id="rating-form-section" class="collapse mb-4">
-                <%= simple_form_for [@game, Rating.new] do |f| %>
-                  <div class="form-group">
-                    <%= f.label :score, "Your Rating (1-5)" %>
-                    <%= f.select :score, options_for_select((1..5).map {|i| ["#{i} stars", i]}), {}, class: "form-control" %>
-                  </div>
-                  <div class="form-group">
-                    <%= f.label :comment, "Your Review (optional)" %>
-                    <%= f.text_area :comment, class: "form-control" %>
-                  </div>
-                  <%= f.submit "Submit Rating", class: "btn btn-flat" %>
-                <% end %>
+        <% reviews = @game.ratings.includes(:user).order(created_at: :desc) %>
+        <% if reviews.any? %>
+          <% reviews.each do |rating| %>
+            <div class="review-card">
+              <div class="review-header">
+                <%= avatar_for(rating.user) %>
+                <strong><%= rating.user.nickname %></strong>
+                <small class="text-muted"><%= rating.created_at.strftime("%b %d, %Y") %></small>
+                <span class="review-stars"><%= stars_for(rating.score) %></span>
               </div>
-            <% end %>
-
-            <% if @game.ratings.exists? %>
-              <h6><%= pluralize(@game.ratings.count, 'Review') %></h6>
-              <% @game.ratings.order(created_at: :desc).each do |rating| %>
-                <div class="review-card mb-3 p-3 border-bottom">
-                  <div class="d-flex justify-content-between align-items-center">
-                    <div>
-                      <strong><%= rating.user.nickname %></strong>
-                      <small class="text-muted ml-2">
-                        <% if rating.created_at.present? %>
-                          <%= rating.created_at.strftime("%b %d, %Y") %>
-                        <% end %>
-                      </small>
-                    </div>
-                    <div class="rating-stars">
-                      <% rating.score.times do %>
-                        <i class="fas fa-star text-warning"></i>
-                      <% end %>
-                      <% (5 - rating.score).times do %>
-                        <i class="far fa-star text-warning"></i>
-                      <% end %>
-                    </div>
-                  </div>
-                  <% if rating.comment.present? %>
-                    <p class="mt-2 mb-0"><%= rating.comment %></p>
-                  <% end %>
-                </div>
+              <% if rating.comment.present? %>
+                <p><%= rating.comment %></p>
               <% end %>
-            <% else %>
-              <div class="text-center py-3">
-                <p class="text-muted">No reviews yet. Be the first to share your thoughts!</p>
-              </div>
-            <% end %>
-          </div>
-        </div>
+            </div>
+          <% end %>
+        <% else %>
+          <p class="text-muted">No reviews yet. Be the first to share your thoughts!</p>
+        <% end %>
       </div>
     </div>
   </div>

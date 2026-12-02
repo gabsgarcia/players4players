@@ -28,4 +28,34 @@ class GameSessionsControllerTest < ActionDispatch::IntegrationTest
     assert_response :success
     assert_select "a[href=?][data-method=post]", game_session_membership_path(game_session), text: "Join session"
   end
+
+  test "the session page shows who created it and links to the game" do
+    game_session = create_game_session(owner: @owner)
+    Chatroom.create!(game_session: game_session, name: "room")
+    sign_in @player
+
+    get game_session_path(game_session)
+
+    assert_select ".session-host", text: /Created by\s+owner/
+    assert_select "a.session-game[href=?]", game_path(game_session.game)
+  end
+
+  test "the owner can edit a session without changing its game" do
+    game_session = create_game_session(owner: @owner)
+    sign_in @owner
+
+    patch game_session_path(game_session), params: { game_session: { description: "New plan", game_id: game_session.game_id } }
+
+    assert_redirected_to game_session_path(game_session)
+    assert_equal "New plan", game_session.reload.description
+  end
+
+  test "other players cannot edit a session" do
+    game_session = create_game_session(owner: @owner)
+    sign_in @player
+
+    assert_raises(Pundit::NotAuthorizedError) do
+      patch game_session_path(game_session), params: { game_session: { description: "Hijacked" } }
+    end
+  end
 end

@@ -1,16 +1,18 @@
 class GameSessionsController < ApplicationController
-  before_action :set_game_session, only: %i[show edit destroy]
+  before_action :set_game_session, only: %i[show edit update destroy]
 
-  def edit
-
-  end
+  def edit; end
 
   def update
-
+    if @game_session.update(game_session_params)
+      redirect_to game_session_path(@game_session), notice: "Session updated."
+    else
+      render :edit
+    end
   end
 
   def index
-    @game_sessions = policy_scope(GameSession)
+    @game_sessions = policy_scope(GameSession).includes(:game, :user).order(:date, :time)
   end
 
 

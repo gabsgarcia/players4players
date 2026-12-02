@@ -20,6 +20,7 @@ class GamesController < ApplicationController
   def show
     @game = Game.find(params[:id])
     authorize @game
+    @upcoming_sessions = @game.game_sessions.upcoming.includes(:user).limit(5)
     @game_session = GameSession.new
     authorize @game_session
   end

@@ -4,7 +4,7 @@ Rails.application.routes.draw do
 
   resources :profiles, only: %i[new create]
   resources :dashboards, only: %i[index]
-  resources :game_sessions, only: %i[show index new create edit destroy] do
+  resources :game_sessions, only: %i[show index new create edit update destroy] do
     # Join (POST) or leave (DELETE) a session as the signed-in player
     resource :membership, controller: :games_session_lists, only: %i[create destroy]
   end

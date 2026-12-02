@@ -8,6 +8,8 @@ class GameSession < ApplicationRecord
 
   validates :date, :time, :description, presence: true
 
+  scope :upcoming, -> { where("date >= ?", Date.current).order(:date, :time) }
+
   def member?(player)
     return false unless player
 

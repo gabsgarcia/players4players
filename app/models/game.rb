@@ -3,6 +3,7 @@ class Game < ApplicationRecord
   has_many :games_list_games
   has_many :games_list, through: :games_list_games
   has_many :ratings, dependent: :destroy
+  has_many :game_sessions, dependent: :destroy
 
   accepts_nested_attributes_for :games_list_games, reject_if: :all_blank, allow_destroy: true
 
