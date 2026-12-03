@@ -1,5 +1,12 @@
 # Players4Players 🎮
 
+[![CI](https://github.com/gabsgarcia/players4players/actions/workflows/ci.yml/badge.svg)](https://github.com/gabsgarcia/players4players/actions/workflows/ci.yml)
+
+**Live demo: [players4players.onrender.com](https://players4players.onrender.com)**. Click **Explore as guest** to look around without signing up.
+_It runs on a free plan, so the first visit after a quiet period can take about a minute to wake up._
+
+![Game sessions list with game covers, over the animated pixel-art background](docs/screenshots/sessions.jpg)
+
 ## About the Project
 
 Players4Players is a platform designed for gamers with limited free time who still want to enjoy multiplayer experiences. The platform connects players in similar situations, allowing them to find companions for co-op gameplay and organize gaming sessions that fit their schedules.
@@ -17,8 +24,8 @@ Players4Players is a platform designed for gamers with limited free time who sti
 
 ### 📚 Game Library
 - Browse a comprehensive database of free online games 
-- Search games by name, category or platform
-- View detailed game information including summaries, developers, and release dates
+- Search games by name or filter by category
+- View detailed game information: genre, platform, developer, publisher, release date, a **Play for free** link and upcoming sessions for that game
 
 ### 📋 Game Lists
 - Create personalized game collections
@@ -27,7 +34,8 @@ Players4Players is a platform designed for gamers with limited free time who sti
 
 ### 🎲 Game Sessions
 - Schedule gaming sessions with specific games, dates, and times
-- Join existing sessions created by other players
+- Join or leave sessions created by other players, and see who created each one and who is playing
+- "My Sessions" shows the upcoming sessions you joined
 - Each session includes a real-time chat for coordination and planning
 
 ### 💬 Real-time Chat
@@ -41,17 +49,22 @@ Players4Players is a platform designed for gamers with limited free time who sti
 - Track your ratings and reviews
 
 ### ⭐ Rating System
-- Rate games you've played
+- Rate games you've played with clickable stars (keyboard friendly)
 - Read reviews from other players
 - Find highly rated games to try next
+
+## Screenshots
+
+| Session with players and chat | Game page | Phone |
+| --- | --- | --- |
+| ![Session page](docs/screenshots/session.jpg) | ![Game page](docs/screenshots/game.jpg) | ![Sessions on a phone](docs/screenshots/mobile.jpg) |
 
 ## Getting Started
 
 ### Prerequisites
-- Ruby 3.0.0 or higher
-- Rails 6.1 or higher
-- PostgreSQL 13.0 or higher
-- Node.js & Yarn
+- Ruby 2.7 (see `.ruby-version`) and Rails 6.0
+- PostgreSQL 13 or higher
+- Node.js 16 & Yarn (Webpacker 4 does not build on newer Node)
 
 ### Installation
 
@@ -80,7 +93,18 @@ Players4Players is a platform designed for gamers with limited free time who sti
    rails s
    ```
 
-6. Visit `http://localhost:3000` in your browser
+6. Visit `http://localhost:3000` in your browser and click **Explore as guest**
+   (or log in locally with `test@test.com` / `password`)
+
+### Running the tests
+```sh
+rails test
+```
+GitHub Actions runs the test suite and builds the production Docker image on every pull request.
+
+## Deployment
+
+The app runs for free on [Render](https://render.com) (Docker web service, see `render.yaml` and `Dockerfile`), with Postgres on [Neon](https://neon.tech) and images on Cloudinary. On boot, `bin/render-start` runs migrations and seeds the database once if it is empty. Action Cable uses the async adapter, so no Redis is needed on a single free instance.
 
 ## Development Process
 
@@ -88,7 +112,7 @@ This project was developed as the final project for the Le Wagon Bootcamp Full S
 
 ### My role
 
-It started as a team project, but one teammate left early, so I built most of the app myself: the data model, the game library and lists, game sessions, profiles and ratings. A teammate wrote the first version of the real-time chat, and I debugged and fixed it so it worked end to end. I presented the project alone on Demo Day. Later I came back to it to clean up and refresh the code.
+It started as a team project, but one teammate left early, so I built most of the app myself: the data model, the game library and lists, game sessions, profiles and ratings. A teammate wrote the first version of the real-time chat, and I debugged and fixed it so it worked end to end. I presented the project alone on Demo Day. Later I came back to it to clean up and refresh the code: I fixed joining sessions (it had never worked), added tests and CI, a guest login, richer game and session pages, star ratings, and deployed it for free with Docker.
 
 ## Future Enhancements
 
