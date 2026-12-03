@@ -42,3 +42,18 @@ a.card-product {
   text-decoration: none;
   &:hover { box-shadow: 0 0 20px rgba(255, 255, 255, 0.35); }
 }
+
+/* Session details sit on a dark translucent panel so small white text
+   stays readable over every part of the pixel-art background */
+.flex-box > .info {
+  background: rgba(1, 14, 27, 0.78);
+  color: white;
+  border-radius: 16px;
+  padding: 20px 24px;
+  margin: 16px 0;
+
+  .dash-title { color: white; margin-top: 8px; }
+  .font-tt { color: rgba(255, 255, 255, 0.9); }
+  p { color: white; }
+  .back-link { background: rgba(255, 255, 255, 0.12); }
+}

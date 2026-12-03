@@ -24,3 +24,11 @@
 .navbar-light .navbar-nav .nav-link:hover{
   color: rgba(133, 106, 106, 0.863);
 }
+
+// The default (dark) hamburger icon disappeared on the dark navbar on phones
+.navbar-lewagon .navbar-toggler {
+  border-color: rgba(255, 255, 255, 0.4);
+}
+.navbar-lewagon .navbar-toggler-icon {
+  filter: invert(1);
+}
