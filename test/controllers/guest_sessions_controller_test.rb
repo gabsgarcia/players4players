@@ -21,4 +21,16 @@ class GuestSessionsControllerTest < ActionDispatch::IntegrationTest
 
     assert_equal "guest_player", User.guest.nickname
   end
+
+  test "a guest who was sent to log in goes back to the page they wanted" do
+    owner = create_player("owner")
+    game_session = create_game_session(owner: owner)
+    Chatroom.create!(game_session: game_session, name: "room")
+
+    get game_session_path(game_session)
+    assert_redirected_to new_user_session_path
+
+    post guest_session_path
+    assert_redirected_to game_session_path(game_session)
+  end
 end
