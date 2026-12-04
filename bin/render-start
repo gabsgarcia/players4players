@@ -3,7 +3,19 @@
 set -e
 mkdir -p tmp/pids
 
-bundle exec rails db:prepare
+# Neon's free database sleeps when idle and can take a while to wake up,
+# so give it a few tries before giving up on the deploy.
+for attempt in 1 2 3 4 5; do
+  if bundle exec rails db:prepare; then
+    break
+  fi
+  if [ "$attempt" = "5" ]; then
+    echo "Database still unreachable after $attempt tries" >&2
+    exit 1
+  fi
+  echo "Database not ready (try $attempt of 5), waiting 15s..."
+  sleep 15
+done
 
 if [ "$(bundle exec rails runner 'print Game.count')" = "0" ]; then
   echo "Empty database: running seeds"
