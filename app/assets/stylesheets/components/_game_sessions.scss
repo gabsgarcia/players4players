@@ -57,3 +57,11 @@ a.card-product {
   p { color: white; }
   .back-link { background: rgba(255, 255, 255, 0.12); }
 }
+
+/* On the dark panel, the main action needs a light button to stand out */
+.flex-box > .info .btn-flat {
+  background: #ffc65a;
+  color: #010e1b;
+  font-weight: 700;
+  &:hover, &:focus { background: #ffd683; color: #010e1b; }
+}

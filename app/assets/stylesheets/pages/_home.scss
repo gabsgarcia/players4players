@@ -170,7 +170,15 @@ body {
 .guest-login {
   margin-top: 24px;
   padding-top: 16px;
-  border-top: 1px solid rgba(0, 0, 0, 0.1);
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
   text-align: center;
+  color: white;
   p { margin-bottom: 8px; }
+
+  // The login card is dark blue, so the outline button is drawn in white here
+  .btn-outline-flat {
+    color: white;
+    border-color: white;
+    &:hover, &:focus { background: white; color: #010e1b; }
+  }
 }
