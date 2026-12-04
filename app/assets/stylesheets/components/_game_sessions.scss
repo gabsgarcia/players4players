@@ -65,3 +65,18 @@ a.card-product {
   font-weight: 700;
   &:hover, &:focus { background: #ffd683; color: #010e1b; }
 }
+
+/* Session cards: the grid as a whole is centred, but cards fill each row
+   from the left, so a short last row lines up under the first column */
+.session-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, 320px);
+  justify-content: center;
+  gap: 16px 32px;
+  margin: 16px 0;
+
+  .card-product { width: 100%; }
+  > p { grid-column: 1 / -1; text-align: center; }
+
+  @media (max-width: 380px) { grid-template-columns: 1fr; }
+}

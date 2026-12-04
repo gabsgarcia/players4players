@@ -5,8 +5,8 @@
   <% if @games_session_lists.empty? %>
     <p class="text-center">You haven't joined any session yet. <%= link_to "Find one", game_sessions_path %>.</p>
   <% end %>
-  <div class="container d-flex justify-content-center">
-    <div class="row">
+  <div class="container">
+    <div class="session-grid">
       <% @games_session_lists.each do |list| %>
         <%= render 'game_sessions/card', session: list.game_session %>
       <% end %>
