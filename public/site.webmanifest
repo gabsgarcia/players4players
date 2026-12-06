@@ -1,0 +1,11 @@
+{
+  "name": "Players4Players",
+  "short_name": "P4P",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ],
+  "theme_color": "#010e1b",
+  "background_color": "#010e1b",
+  "display": "browser"
+}

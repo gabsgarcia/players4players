@@ -1,7 +1,25 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
   <head>
-    <title>Players4Players</title>
+    <% page_title = content_for?(:title) ? "#{yield(:title)} · Players4Players" : "Players4Players · find players for your next game session" %>
+    <% page_description = content_for?(:description) ? yield(:description) : "Find players around the world: browse free-to-play games, join or create game sessions and chat with your team before you play." %>
+    <title><%= page_title %></title>
+    <meta name="description" content="<%= page_description %>">
+    <link rel="canonical" href="<%= request.base_url + request.path %>">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="manifest" href="/site.webmanifest">
+    <meta name="theme-color" content="#010e1b">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Players4Players">
+    <meta property="og:title" content="<%= page_title %>">
+    <meta property="og:description" content="<%= page_description %>">
+    <meta property="og:url" content="<%= request.base_url + request.path %>">
+    <meta property="og:image" content="<%= request.base_url %>/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Players4Players logo and title over a pixel-art night city">
+    <meta name="twitter:card" content="summary_large_image">
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
