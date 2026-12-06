@@ -96,15 +96,15 @@ body {
   }
 }
 
-// The original neon.ttf link (CodePen asset) went dead; Tilt Neon is a free
-// Google font with the same neon-tube strokes.
-$neon-font: 'Tilt Neon', 'Poppins', sans-serif;
+// The original neon.ttf link (CodePen asset) went dead; Press Start 2P is a
+// free Google pixel font that matches the pixel-art background.
+$neon-font: 'Press Start 2P', 'VT323', monospace;
 
 .neon {
   font-family: $neon-font;
   color: #FB4264;
-  font-size: 7vw;
-  line-height: 7vw;
+  font-size: 5vw;
+  line-height: 1.3;
   text-shadow: 0 0 3vw #F40A35;
   display: flex;
   justify-content: center;
@@ -114,8 +114,8 @@ $neon-font: 'Tilt Neon', 'Poppins', sans-serif;
 .flux {
   font-family: $neon-font;
   color: #426DFB;
-  font-size: 7vw;
-  line-height: 7vw;
+  font-size: 5vw;
+  line-height: 1.3;
   text-shadow: 0 0 3vw #2356FF;
   display: flex;
   justify-content: center;
