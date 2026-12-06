@@ -96,13 +96,12 @@ body {
   }
 }
 
-@font-face {
-  font-family: neon;
-  src: url(https://s3-us-west-2.amazonaws.com/s.cdpn.io/707108/neon.ttf);
-}
+// The original neon.ttf link (CodePen asset) went dead; Tilt Neon is a free
+// Google font with the same neon-tube strokes.
+$neon-font: 'Tilt Neon', 'Poppins', sans-serif;
 
 .neon {
-  font-family: neon;
+  font-family: $neon-font;
   color: #FB4264;
   font-size: 7vw;
   line-height: 7vw;
@@ -113,7 +112,7 @@ body {
 }
 
 .flux {
-  font-family: neon;
+  font-family: $neon-font;
   color: #426DFB;
   font-size: 7vw;
   line-height: 7vw;
