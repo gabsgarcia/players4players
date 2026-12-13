@@ -164,6 +164,31 @@ $neon-font: 'Press Start 2P', 'VT323', monospace;
   flex-wrap: wrap;
   justify-content: center;
   gap: 16px;
+
+  // The hero photo is busy and light in places: give the buttons their own
+  // dark backing and a shadow so the text reads on any part of the picture.
+  .btn-ghost {
+    color: #ffffff;
+    background: rgba(1, 14, 27, 0.72);
+    border-color: #e8f7f6;
+    opacity: 1;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.55);
+    transition: background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+  }
+
+  // Hover / keyboard focus: the button fills in, with a cyan glow like the "4".
+  .btn-ghost:hover,
+  .btn-ghost:focus-visible {
+    color: #010e1b;
+    background: #e8f7f6;
+    opacity: 1;
+    text-shadow: none;
+    box-shadow: 0 0 0 3px rgba(31, 182, 214, 0.55), 0 0 22px rgba(31, 182, 214, 0.75);
+    transform: translateY(-1px);
+  }
+
+  .btn-ghost:active { transform: translateY(0); }
 }
 
 .guest-login {
